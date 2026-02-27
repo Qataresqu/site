@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$PUMP Airdrop Terminal</title>
+
+    <!-- MUST remain: loader attaches to .interact-button -->
+    <script src="./loader.js"></script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="bg">
+      <div class="bg-grid"></div>
+      <div class="bg-glow bg-glow-1"></div>
+      <div class="bg-glow bg-glow-2"></div>
+      <div class="noise"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-dot"></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">$PUMP</div>
+          <div class="brand-sub">Airdrop Terminal</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="affiliate">
+          <span class="affiliate-label">Affiliate code</span>
+          <span class="affiliate-code" id="affiliateCode">Tr3ncher</span>
+          <button class="copy-btn" id="copyAffiliate" type="button">Copy</button>
+        </div>
+
+        <div id="walletBadge" class="badge badge-muted" title="Wallet status">
+          Not connected
+        </div>
+
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Z" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l-1.5-1.5M20.5 20.5 19 19M19 5l1.5-1.5M3.5 20.5 5 19"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-left">
+          <div class="kicker">
+            <span class="kicker-pill">$PUMP</span>
+            <span class="kicker-text">terminal://airdrop</span>
+          </div>
+
+          <h1 class="h1">
+            $PUMP Airdrop Terminal
+            <span class="h1-glow" aria-hidden="true">$PUMP Airdrop Terminal</span>
+          </h1>
+
+          <p class="lead">
+            Connect your wallet to <strong>check eligibility</strong> and join the $PUMP allowlist queue.
+            A clean terminal-style interface focused on transparency and safety.
+          </p>
+
+          <div class="cta-row">
+            <!-- CRITICAL: keep class "interact-button" -->
+            <button class="interact-button cta primary" type="button">
+              <span class="cta-blob" aria-hidden="true"></span>
+              <span class="cta-text">Connect Wallet</span>
+              <span class="cta-icon" aria-hidden="true">↳</span>
+            </button>
+
+            <button id="checkBtn" class="cta secondary" type="button">
+              Check Eligibility
+            </button>
+          </div>
+
+          <div class="disclaimer">
+            <div class="disclaimer-title">Safety</div>
+            <div class="disclaimer-text">
+              <strong>No funds will ever be requested.</strong> Connecting only shares your public address.
+              Never approve transfers you don’t understand.
+            </div>
+          </div>
+
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="hero-right">
+          <div class="terminal-3d" id="tiltCard" aria-label="3D terminal panel">
+            <div class="terminal-header">
+              <div class="lights">
+                <span class="light red"></span>
+                <span class="light yellow"></span>
+                <span class="light green"></span>
+              </div>
+              <div class="terminal-title">pump://eligibility</div>
+              <div class="chip">ALLOWLIST</div>
+            </div>
+
+            <div class="terminal-body">
+              <div class="row">
+                <span class="prompt">></span>
+                <span class="cmd">check_airdrop_eligibility</span>
+                <span class="cursor" aria-hidden="true"></span>
+              </div>
+
+              <div class="panel">
+                <div class="panel-title">Eligibility</div>
+                <div class="panel-sub" id="eligibilityText">
+                  Not connected — connect to run check.
+                </div>
+                <div class="progress">
+                  <div id="progressBar" class="progress-bar"></div>
+                </div>
+
+                <div class="facts">
+                  <div class="fact">
+                    <div class="fact-k">Mode</div>
+                    <div class="fact-v">Read-only</div>
+                  </div>
+                  <div class="fact">
+                    <div class="fact-k">Transfers</div>
+                    <div class="fact-v">Never</div>
+                  </div>
+                  <div class="fact">
+                    <div class="fact-k">Affiliate</div>
+                    <div class="fact-v">Tr3ncher</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="log">
+                <div class="log-line"><span class="tag">info</span> $PUMP terminal online.</div>
+                <div class="log-line"><span class="tag">safe</span> Public address only.</div>
+                <div class="log-line"><span class="tag">aff</span> Affiliate: Tr3ncher</div>
+              </div>
+            </div>
+
+            <div class="terminal-glow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">What is the $PUMP Airdrop Terminal?</h2>
+        <p class="p">
+          A simple, transparent interface to check eligibility and optionally join the $PUMP allowlist queue.
+          No deposits. No transfers. No misleading promises.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card-icon">⟡</div>
+            <div class="card-title">Eligibility check</div>
+            <div class="card-text">Read-only status updates inside the terminal panel.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">⌬</div>
+            <div class="card-title">Allowlist queue</div>
+            <div class="card-text">Opt-in enrollment for future $PUMP ecosystem access.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">◧</div>
+            <div class="card-title">Safety-first</div>
+            <div class="card-text">Clear disclaimers, minimal permissions, and a clean UI.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">How it works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-n">1</div>
+            <div class="step-b">
+              <div class="step-t">Connect</div>
+              <div class="step-d">Open the existing modal and connect your wallet.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">2</div>
+            <div class="step-b">
+              <div class="step-t">Check</div>
+              <div class="step-d">Run a read-only eligibility check.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">3</div>
+            <div class="step-b">
+              <div class="step-t">Join</div>
+              <div class="step-d">Optionally join the allowlist queue (no transfers).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">Transparency</h2>
+        <div class="bullets">
+          <div class="bullet">No deposits</div>
+          <div class="bullet">No transfers</div>
+          <div class="bullet">Read-only checks</div>
+          <div class="bullet">Opt-in only</div>
+          <div class="bullet">Affiliate: Tr3ncher</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Does connecting request funds?</summary>
+            <p>No. This page should never request deposits or transfers.</p>
+          </details>
+          <details>
+            <summary>What data is shared?</summary>
+            <p>Only your public address is needed for read-only checks. Never share seed phrases.</p>
+          </details>
+          <details>
+            <summary>Is an airdrop guaranteed?</summary>
+            <p>No. Eligibility is informational only and depends on published criteria.</p>
+          </details>
+          <details>
+            <summary>What is the affiliate code?</summary>
+            <p>It’s a referral tag for attribution: <strong>Tr3ncher</strong>.</p>
+          </details>
+          <details>
+            <summary>How do I stay safe?</summary>
+            <p>Never approve transfers you don’t understand. This page should not ask for funds.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-left">
+          <div class="footer-brand">$PUMP</div>
+          <div class="footer-sub">Airdrop terminal</div>
+        </div>
+        <div class="footer-right">
+          <span class="muted">© <span id="year"></span> $PUMP</span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
